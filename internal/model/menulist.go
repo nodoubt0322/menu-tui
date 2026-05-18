@@ -13,7 +13,7 @@ import (
 
 // 工廠：之後 task 替換為真實 form/confirm。
 var (
-	newFormView    = func(it config.Item) View { return stubView{title: it.Name} }
+	newFormView    = func(it config.Item) View { return NewForm(it) }
 	newConfirmView = func(it config.Item, vars map[string]string) View { return stubView{title: it.Name} }
 )
 
