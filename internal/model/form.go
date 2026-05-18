@@ -27,7 +27,6 @@ func NewForm(item config.Item) Form {
 			ti := textinput.New()
 			ti.Prompt = "> "
 			ti.SetValue(v.Default)
-			ti.Placeholder = v.Prompt
 			if i == 0 {
 				ti.Focus()
 			}
