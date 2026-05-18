@@ -14,15 +14,8 @@ import (
 // 工廠：之後 task 替換為真實 form/confirm。
 var (
 	newFormView    = func(it config.Item) View { return NewForm(it) }
-	newConfirmView = func(it config.Item, vars map[string]string) View { return stubView{title: it.Name} }
+	newConfirmView = func(it config.Item, vars map[string]string) View { return NewConfirm(it, vars) }
 )
-
-type stubView struct{ title string }
-
-func (s stubView) Init() tea.Cmd                       { return nil }
-func (s stubView) Update(tea.Msg) (tea.Model, tea.Cmd) { return s, nil }
-func (s stubView) View() string                        { return s.title }
-func (s stubView) Title() string                       { return s.title }
 
 // MenuList 顯示一層 items。
 type MenuList struct {
