@@ -1,0 +1,34 @@
+title: "My Toolbox"
+items:
+  - name: "Docker"
+    desc: "常用 Docker 指令"
+    items:
+      - name: "列出所有容器"
+        cmd: ["docker", "ps", "-a"]
+      - name: "看某個 container 的 log"
+        cmd: ["docker", "logs", "-f", "{{container}}"]
+        vars:
+          - name: container
+            prompt: "Container name or id"
+            type: input
+      - name: "進入容器 shell"
+        cmd: ["docker", "exec", "-it", "{{container}}", "{{shell}}"]
+        vars:
+          - name: container
+            prompt: "Container"
+            type: input
+          - name: shell
+            prompt: "Shell"
+            type: select
+            options: ["bash", "sh", "zsh"]
+            default: "bash"
+
+  - name: "系統"
+    items:
+      - name: "重啟 Nginx"
+        cmd: "sudo systemctl restart nginx"
+        confirm: true
+      - name: "查 disk 使用量"
+        cmd: "du -sh * | sort -h"
+        shell: true
+        cwd: "~"
