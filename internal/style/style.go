@@ -14,13 +14,13 @@ var (
 	ItemDesc = lipgloss.NewStyle().Faint(true)
 
 	SelectedItemName = lipgloss.NewStyle().
-		Bold(true).
-		Foreground(lipgloss.Color("212"))
+				Bold(true).
+				Foreground(lipgloss.Color("212"))
 
 	CmdPreview = lipgloss.NewStyle().
-		Background(lipgloss.Color("236")).
-		Foreground(lipgloss.Color("252")).
-		Padding(0, 1)
+			Background(lipgloss.Color("236")).
+			Foreground(lipgloss.Color("252")).
+			Padding(0, 1)
 
 	FilterPrompt = lipgloss.NewStyle().Foreground(lipgloss.Color("244"))
 	FilterMatch  = lipgloss.NewStyle().Foreground(lipgloss.Color("212")).Bold(true)

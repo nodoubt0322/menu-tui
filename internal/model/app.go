@@ -28,8 +28,8 @@ func NewApp(cfg *config.Config, ex runner.Executor) App {
 	return App{cfg: cfg, exec: ex, stack: []View{root}}
 }
 
-func (a App) ExitCode() int     { return a.exitCode }
-func (a App) LastError() error  { return a.lastErr }
+func (a App) ExitCode() int    { return a.exitCode }
+func (a App) LastError() error { return a.lastErr }
 
 func (a App) Init() tea.Cmd { return nil }
 
