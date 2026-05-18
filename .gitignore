@@ -1,0 +1,6 @@
+/menu
+/dist/
+*.test
+*.out
+.vscode/
+.idea/
