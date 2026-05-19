@@ -11,7 +11,6 @@ import (
 	"github.com/danielhuang/menu/internal/style"
 )
 
-// 工廠：之後 task 替換為真實 form/confirm。
 var (
 	newFormView    = func(it config.Item) View { return NewForm(it) }
 	newConfirmView = func(it config.Item, vars map[string]string) View { return NewConfirm(it, vars) }
@@ -30,7 +29,6 @@ func NewMenuList(title string, items []config.Item) MenuList {
 }
 
 func (m MenuList) Title() string { return m.title }
-
 func (m MenuList) Init() tea.Cmd { return nil }
 
 func (m MenuList) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
@@ -72,6 +70,9 @@ func (m MenuList) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				return m.moveCursor(-1), nil
 			case "q":
 				return m, tea.Quit
+			case "T":
+				tp := NewThemePicker()
+				return m, func() tea.Msg { return PushViewMsg{View: tp} }
 			}
 		}
 		m.filter += s
@@ -91,27 +92,41 @@ func (m MenuList) View() string {
 	visible := m.visibleItems()
 	if len(visible) == 0 {
 		b.WriteString(style.HelpBar().Render("(no matches)\n"))
+		b.WriteString(style.HelpBar().Render("↑↓/jk move · ⏎ select · ← back · / type to filter · T theme · q quit"))
+		return b.String()
 	}
+
+	// 分割面板：左列表 + 右預覽
+	const leftWidth = 38
+	var listLines []string
+	var previewContent string
+
 	for i, it := range visible {
 		cursor := style.NoCursor().String()
 		nameStyle := style.ItemName()
 		if i == m.cursor {
 			cursor = style.Cursor().String()
 			nameStyle = style.SelectedItemName()
+			previewContent = cmdPreview(it)
 		}
 		left := nameStyle.Render(it.Name)
 		if it.Desc != "" {
 			left += "  " + style.ItemDesc().Render(it.Desc)
 		}
-		right := style.CmdPreview().Render(cmdPreview(it))
-		const leftWidth = 40
 		pad := leftWidth - lipgloss.Width(left)
 		if pad < 0 {
 			pad = 0
 		}
-		b.WriteString(cursor + left + strings.Repeat(" ", pad) + "  " + right + "\n")
+		listLines = append(listLines, cursor+left+strings.Repeat(" ", pad))
 	}
-	b.WriteString(style.HelpBar().Render("↑↓/jk move · ⏎ select · ← back · / type to filter · q quit"))
+
+	listStr := strings.Join(listLines, "\n")
+	previewStr := style.PreviewPanel().Render(
+		style.FilterPrompt().Render("PREVIEW") + "\n" + previewContent,
+	)
+	b.WriteString(lipgloss.JoinHorizontal(lipgloss.Top, listStr, previewStr))
+	b.WriteString("\n")
+	b.WriteString(style.HelpBar().Render("↑↓/jk move · ⏎ select · ← back · / type to filter · T theme · q quit"))
 	return b.String()
 }
 

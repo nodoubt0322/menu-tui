@@ -161,15 +161,23 @@ func TestMenuList_FilterEnterRunsVisible(t *testing.T) {
 }
 
 func TestMenuList_ViewShowsItemNameAndCmd(t *testing.T) {
-	m := NewMenuList("Docker", []config.Item{
+	items := []config.Item{
 		{Name: "List containers", Cmd: config.CmdSpec{Argv: []string{"docker", "ps", "-a"}}},
 		{Name: "Logs", Cmd: config.CmdSpec{Argv: []string{"docker", "logs", "-f", "{{c}}"}}},
-	})
+	}
+	m := NewMenuList("Docker", items)
+	// cursor=0: 預覽顯示第一個 item 的 cmd
 	v := m.View()
-	for _, want := range []string{"Docker", "List containers", "docker ps -a", "Logs", "{{c}}"} {
+	for _, want := range []string{"Docker", "List containers", "docker ps -a", "Logs"} {
 		if !strings.Contains(stripANSI(v), want) {
 			t.Errorf("view missing %q\n--\n%s", want, v)
 		}
+	}
+	// cursor=1: 預覽切換到第二個 item 的 cmd
+	m2, _ := m.Update(keyType(tea.KeyDown))
+	v2 := m2.(MenuList).View()
+	if !strings.Contains(stripANSI(v2), "{{c}}") {
+		t.Errorf("view missing {{c}} when cursor on Logs\n--\n%s", v2)
 	}
 }
 
@@ -207,5 +215,32 @@ func TestMenuList_EnterOnLeafWithConfirmPushes(t *testing.T) {
 	msg := cmd()
 	if _, ok := msg.(PushViewMsg); !ok {
 		t.Errorf("got %T, want PushViewMsg", msg)
+	}
+}
+
+func TestMenuList_TKeyPushesThemePicker(t *testing.T) {
+	m := NewMenuList("root", testNode().Items)
+	_, cmd := m.Update(key('T'))
+	if cmd == nil {
+		t.Fatal("expected cmd from T key, got nil")
+	}
+	msg := cmd()
+	push, ok := msg.(PushViewMsg)
+	if !ok {
+		t.Fatalf("expected PushViewMsg, got %T", msg)
+	}
+	if _, ok := push.View.(ThemePicker); !ok {
+		t.Errorf("expected ThemePicker in push, got %T", push.View)
+	}
+}
+
+func TestMenuList_TKeyIgnoredWhenFiltering(t *testing.T) {
+	m := NewMenuList("root", testNode().Items)
+	m2, _ := m.Update(key('l')) // 開始過濾
+	_, cmd := m2.Update(key('T'))
+	if cmd != nil {
+		if _, ok := cmd().(PushViewMsg); ok {
+			t.Error("T key should not push view while filter is active")
+		}
 	}
 }
