@@ -128,7 +128,10 @@ type Theme struct {
 
 - `●●` 為兩個 Unicode 實心圓（`●`），以 Primary / Secondary ANSI 前景色渲染，作為色票
 - `[當前]` 標籤標示目前套用的主題
-- 游標移動時即時切換預覽（`ApplyTheme` 但不寫入）；`Esc` 還原，`⏎` 確認並寫入
+- `ThemePickerView` 建立時記錄 `originalTheme = Current.Name`
+- 游標移動時即時呼叫 `ApplyTheme(hoveredTheme)`（不寫入 config）
+- `Esc` → `ApplyTheme(originalTheme)` 還原 + `popView{}`
+- `⏎` → `ApplyTheme(selectedTheme)` + `WriteTheme` + `popView{}`
 
 ### Form / Confirm
 
