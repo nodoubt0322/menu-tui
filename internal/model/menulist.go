@@ -1,10 +1,10 @@
 package model
 
 import (
-	"fmt"
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/sahilm/fuzzy"
 
 	"github.com/danielhuang/menu/internal/config"
@@ -104,7 +104,12 @@ func (m MenuList) View() string {
 			left += "  " + style.ItemDesc.Render(it.Desc)
 		}
 		right := style.CmdPreview.Render(cmdPreview(it))
-		b.WriteString(fmt.Sprintf("%s%-40s  %s\n", cursor, left, right))
+		const leftWidth = 40
+		pad := leftWidth - lipgloss.Width(left)
+		if pad < 0 {
+			pad = 0
+		}
+		b.WriteString(cursor + left + strings.Repeat(" ", pad) + "  " + right + "\n")
 	}
 	b.WriteString(style.HelpBar.Render("↑↓/jk move · ⏎ select · ← back · / type to filter · q quit"))
 	return b.String()
