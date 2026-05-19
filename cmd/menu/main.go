@@ -11,6 +11,7 @@ import (
 	"github.com/danielhuang/menu/internal/config"
 	"github.com/danielhuang/menu/internal/model"
 	"github.com/danielhuang/menu/internal/runner"
+	"github.com/danielhuang/menu/internal/style"
 )
 
 func main() {
@@ -49,8 +50,10 @@ func run() int {
 		return 2
 	}
 
-	app := model.NewApp(cfg, runner.Real{})
-	finalModel, err := tea.NewProgram(app).Run()
+	style.ApplyTheme(cfg.Theme)
+
+	app := model.NewApp(cfg, runner.Real{}, path)
+	finalModel, err := tea.NewProgram(app, tea.WithAltScreen()).Run()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "menu: tui error: %v\n", err)
 		return 1

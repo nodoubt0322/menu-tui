@@ -23,7 +23,7 @@ func (f *fakeExecutor) Exec(cmd *exec.Cmd) tea.Cmd {
 
 func newAppForTest(items []config.Item, ex runner.Executor) App {
 	cfg := &config.Config{Title: "T", Items: items}
-	return NewApp(cfg, ex)
+	return NewApp(cfg, ex, "")
 }
 
 func TestApp_PushPopRoutes(t *testing.T) {
