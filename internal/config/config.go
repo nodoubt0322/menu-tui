@@ -10,6 +10,7 @@ import (
 
 type Config struct {
 	Title string `yaml:"title,omitempty"`
+	Theme string `yaml:"theme,omitempty"`
 	Items []Item `yaml:"items"`
 }
 
