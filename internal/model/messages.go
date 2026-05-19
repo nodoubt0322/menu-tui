@@ -23,3 +23,9 @@ type RunCmdMsg struct {
 	Item config.Item
 	Vars map[string]string
 }
+
+// GlowTickMsg 驅動邊框脈動動畫（每 600ms 觸發一次）。
+type GlowTickMsg struct{}
+
+// ThemeChangedMsg 由 ThemePicker 在確認選擇時送出。
+type ThemeChangedMsg struct{ Theme string }
