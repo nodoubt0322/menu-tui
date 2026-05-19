@@ -150,14 +150,14 @@ func (f Form) collect() map[string]string {
 
 func (f Form) View() string {
 	var b strings.Builder
-	b.WriteString(style.Title.Render(f.item.Name) + "\n")
-	b.WriteString(style.CmdPreview.Render(cmdPreview(f.item)) + "\n\n")
+	b.WriteString(style.Title().Render(f.item.Name) + "\n")
+	b.WriteString(style.CmdPreview().Render(cmdPreview(f.item)) + "\n\n")
 	for i, v := range f.item.Vars {
 		label := v.Prompt
 		if label == "" {
 			label = v.Name
 		}
-		b.WriteString(style.FormLabel.Render(label) + "\n")
+		b.WriteString(style.FormLabel().Render(label) + "\n")
 		switch v.Type {
 		case "input":
 			b.WriteString(f.inputs[i].View() + "\n\n")
@@ -170,7 +170,7 @@ func (f Form) View() string {
 					marker = "(•)"
 				}
 				if j == idx && i == f.cur {
-					parts[j] = style.FormChosen.Render(marker + " " + o)
+					parts[j] = style.FormChosen().Render(marker + " " + o)
 				} else {
 					parts[j] = marker + " " + o
 				}
@@ -178,6 +178,6 @@ func (f Form) View() string {
 			b.WriteString("  " + strings.Join(parts, "    ") + "\n\n")
 		}
 	}
-	b.WriteString(style.HelpBar.Render("⏎ next/run · ⇧⏎ back · ←→ choose · Esc cancel"))
+	b.WriteString(style.HelpBar().Render("⏎ next/run · ⇧⏎ back · ←→ choose · Esc cancel"))
 	return b.String()
 }

@@ -83,7 +83,7 @@ func (a App) View() string {
 	for _, v := range a.stack {
 		crumbs = append(crumbs, v.Title())
 	}
-	header := style.Crumb.Render(strings.Join(crumbs, " › "))
+	header := style.Crumb().Render(strings.Join(crumbs, " › "))
 	body := a.stack[len(a.stack)-1].View()
 	return header + "\n" + body
 }

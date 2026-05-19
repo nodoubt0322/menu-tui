@@ -51,9 +51,9 @@ func (c Confirm) View() string {
 		rendered = strings.Join(cmd.Args, " ")
 	}
 	var b strings.Builder
-	b.WriteString(style.Title.Render(c.item.Name) + "\n\n")
+	b.WriteString(style.Title().Render(c.item.Name) + "\n\n")
 	b.WriteString("Run this command?\n")
-	b.WriteString(style.CmdPreview.Render(rendered) + "\n\n")
-	b.WriteString(style.HelpBar.Render("[y] yes · [n/Esc] no"))
+	b.WriteString(style.CmdPreview().Render(rendered) + "\n\n")
+	b.WriteString(style.HelpBar().Render("[y] yes · [n/Esc] no"))
 	return b.String()
 }

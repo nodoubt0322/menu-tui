@@ -83,27 +83,27 @@ func (m MenuList) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m MenuList) View() string {
 	var b strings.Builder
-	b.WriteString(style.Title.Render(m.title))
+	b.WriteString(style.Title().Render(m.title))
 	b.WriteString("\n\n")
 	if m.filter != "" {
-		b.WriteString(style.FilterPrompt.Render("Filter: ") + m.filter + "\n\n")
+		b.WriteString(style.FilterPrompt().Render("Filter: ") + m.filter + "\n\n")
 	}
 	visible := m.visibleItems()
 	if len(visible) == 0 {
-		b.WriteString(style.HelpBar.Render("(no matches)\n"))
+		b.WriteString(style.HelpBar().Render("(no matches)\n"))
 	}
 	for i, it := range visible {
-		cursor := style.NoCursor.String()
-		nameStyle := style.ItemName
+		cursor := style.NoCursor().String()
+		nameStyle := style.ItemName()
 		if i == m.cursor {
-			cursor = style.Cursor.String()
-			nameStyle = style.SelectedItemName
+			cursor = style.Cursor().String()
+			nameStyle = style.SelectedItemName()
 		}
 		left := nameStyle.Render(it.Name)
 		if it.Desc != "" {
-			left += "  " + style.ItemDesc.Render(it.Desc)
+			left += "  " + style.ItemDesc().Render(it.Desc)
 		}
-		right := style.CmdPreview.Render(cmdPreview(it))
+		right := style.CmdPreview().Render(cmdPreview(it))
 		const leftWidth = 40
 		pad := leftWidth - lipgloss.Width(left)
 		if pad < 0 {
@@ -111,7 +111,7 @@ func (m MenuList) View() string {
 		}
 		b.WriteString(cursor + left + strings.Repeat(" ", pad) + "  " + right + "\n")
 	}
-	b.WriteString(style.HelpBar.Render("↑↓/jk move · ⏎ select · ← back · / type to filter · q quit"))
+	b.WriteString(style.HelpBar().Render("↑↓/jk move · ⏎ select · ← back · / type to filter · q quit"))
 	return b.String()
 }
 

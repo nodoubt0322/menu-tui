@@ -2,35 +2,86 @@ package style
 
 import "github.com/charmbracelet/lipgloss"
 
-var (
-	Title = lipgloss.NewStyle().
-		Bold(true).
-		Foreground(lipgloss.Color("212"))
+func Title() lipgloss.Style {
+	return lipgloss.NewStyle().Bold(true).Foreground(Current.Primary)
+}
 
-	Crumb = lipgloss.NewStyle().
-		Foreground(lipgloss.Color("244"))
+func Crumb() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(Current.Dim)
+}
 
-	ItemName = lipgloss.NewStyle().Bold(true)
-	ItemDesc = lipgloss.NewStyle().Faint(true)
+func ItemName() lipgloss.Style {
+	return lipgloss.NewStyle().Bold(true).Foreground(Current.Text)
+}
 
-	SelectedItemName = lipgloss.NewStyle().
-				Bold(true).
-				Foreground(lipgloss.Color("212"))
+func ItemDesc() lipgloss.Style {
+	return lipgloss.NewStyle().Faint(true)
+}
 
-	CmdPreview = lipgloss.NewStyle().
-			Background(lipgloss.Color("236")).
-			Foreground(lipgloss.Color("252")).
-			Padding(0, 1)
+func SelectedItemName() lipgloss.Style {
+	return lipgloss.NewStyle().Bold(true).Foreground(Current.Primary)
+}
 
-	FilterPrompt = lipgloss.NewStyle().Foreground(lipgloss.Color("244"))
-	FilterMatch  = lipgloss.NewStyle().Foreground(lipgloss.Color("212")).Bold(true)
-	HelpBar      = lipgloss.NewStyle().Faint(true).MarginTop(1)
-	Cursor       = lipgloss.NewStyle().Foreground(lipgloss.Color("212")).SetString("▸ ")
-	NoCursor     = lipgloss.NewStyle().SetString("  ")
+func CmdPreview() lipgloss.Style {
+	return lipgloss.NewStyle().
+		Background(Current.Surface).
+		Foreground(Current.Dim).
+		Padding(0, 1)
+}
 
-	FormLabel  = lipgloss.NewStyle().Bold(true)
-	FormHint   = lipgloss.NewStyle().Faint(true)
-	FormChosen = lipgloss.NewStyle().Foreground(lipgloss.Color("212")).Bold(true)
+func FilterPrompt() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(Current.Dim)
+}
 
-	Error = lipgloss.NewStyle().Foreground(lipgloss.Color("196"))
-)
+func FilterMatch() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(Current.Primary).Bold(true)
+}
+
+func HelpBar() lipgloss.Style {
+	return lipgloss.NewStyle().Faint(true).MarginTop(1)
+}
+
+func Cursor() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(Current.Primary).SetString("▸ ")
+}
+
+func NoCursor() lipgloss.Style {
+	return lipgloss.NewStyle().SetString("  ")
+}
+
+func FormLabel() lipgloss.Style {
+	return lipgloss.NewStyle().Bold(true).Foreground(Current.Text)
+}
+
+func FormHint() lipgloss.Style {
+	return lipgloss.NewStyle().Faint(true)
+}
+
+func FormChosen() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(Current.Primary).Bold(true)
+}
+
+func Error() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(lipgloss.Color("#ff4444"))
+}
+
+// BorderStyle 回傳 glow 邊框樣式，phase 決定邊框是 Primary 還是 Secondary 色。
+func BorderStyle(phase bool) lipgloss.Style {
+	color := Current.Primary
+	if phase {
+		color = Current.Secondary
+	}
+	return lipgloss.NewStyle().
+		Border(lipgloss.RoundedBorder()).
+		BorderForeground(color)
+}
+
+// PreviewPanel 回傳右側預覽面板樣式。
+func PreviewPanel() lipgloss.Style {
+	return lipgloss.NewStyle().
+		Width(28).
+		Padding(0, 1).
+		BorderLeft(true).
+		BorderStyle(lipgloss.NormalBorder()).
+		BorderForeground(Current.Dim)
+}
