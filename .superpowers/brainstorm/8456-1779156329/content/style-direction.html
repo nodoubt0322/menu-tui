@@ -1,0 +1,94 @@
+<h2>UI 風格方向</h2>
+<p class="subtitle">選一個最接近你心目中「很酷很炫」的感覺</p>
+
+<div class="cards">
+
+  <!-- Option A: Neon Cyberpunk -->
+  <div class="card" data-choice="neon" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#0d0d0d;padding:16px;font-family:'Courier New',monospace;font-size:12px;border-radius:6px;line-height:1.6">
+        <div style="color:#ff2d78;font-weight:bold;letter-spacing:2px;margin-bottom:8px">⬡ MY TOOLBOX</div>
+        <div style="color:#444;margin-bottom:12px">──────────────────────────────────</div>
+        <div style="background:linear-gradient(90deg,#1a0033,#0d001a);border-left:3px solid #b44fff;padding:6px 10px;margin-bottom:4px">
+          <span style="color:#b44fff">▸</span>
+          <span style="color:#fff;margin-left:8px;font-weight:bold">Docker</span>
+          <span style="color:#555;margin-left:12px">常用 Docker 指令</span>
+          <span style="float:right;color:#333;background:#1a001a;padding:2px 8px;border:1px solid #440066">submenu ›</span>
+        </div>
+        <div style="padding:6px 10px;margin-bottom:4px">
+          <span style="color:#222">▸</span>
+          <span style="color:#aaa;margin-left:8px">系統</span>
+          <span style="float:right;color:#333;background:#111;padding:2px 8px">submenu ›</span>
+        </div>
+        <div style="color:#444;margin-top:12px;font-size:11px">
+          <span style="color:#ff2d78">↑↓</span> 移動 &nbsp;
+          <span style="color:#b44fff">⏎</span> 選取 &nbsp;
+          <span style="color:#555">/ 過濾</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · 霓虹賽博龐克</h3>
+      <p>紫紅色 neon 高亮、深黑背景、發光 accent、左側色條游標。視覺衝擊強。</p>
+    </div>
+  </div>
+
+  <!-- Option B: Frosted Glass / Modern -->
+  <div class="card" data-choice="frosted" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:linear-gradient(135deg,#1a1f2e,#0f1420);padding:16px;font-family:'Courier New',monospace;font-size:12px;border-radius:6px;line-height:1.6">
+        <div style="color:#61afef;font-weight:bold;letter-spacing:1px;margin-bottom:8px">◈  My Toolbox</div>
+        <div style="color:#3b4048;margin-bottom:12px">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+        <div style="background:rgba(97,175,239,0.08);border:1px solid rgba(97,175,239,0.2);border-radius:4px;padding:8px 12px;margin-bottom:6px">
+          <span style="color:#61afef">●</span>
+          <span style="color:#e5c07b;margin-left:8px;font-weight:bold">Docker</span>
+          <span style="color:#5c6370;margin-left:10px">常用 Docker 指令</span>
+          <span style="float:right;color:#61afef;opacity:0.6">→ sub</span>
+        </div>
+        <div style="padding:8px 12px;margin-bottom:6px;opacity:0.5">
+          <span style="color:#3b4048">○</span>
+          <span style="color:#abb2bf;margin-left:8px">系統</span>
+          <span style="float:right;color:#3b4048">→ sub</span>
+        </div>
+        <div style="color:#3b4048;margin-top:12px;font-size:11px">
+          <span style="color:#61afef">↑↓</span> 移動 &nbsp;
+          <span style="color:#98c379">⏎</span> 選取 &nbsp;
+          <span style="color:#3b4048">/ 過濾</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · 現代深色</h3>
+      <p>One Dark 調色盤、圓角邊框、半透明 active 列、藍/黃/綠三色語義化配色。舒適耐看。</p>
+    </div>
+  </div>
+
+  <!-- Option C: Retro Hacker -->
+  <div class="card" data-choice="retro" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#000;padding:16px;font-family:'Courier New',monospace;font-size:12px;border-radius:6px;line-height:1.8">
+        <div style="color:#00ff41;font-weight:bold;text-shadow:0 0 6px #00ff41;margin-bottom:6px">[ MY TOOLBOX ]</div>
+        <div style="color:#003300;margin-bottom:10px">================================</div>
+        <div style="background:#001100;padding:4px 8px;margin-bottom:2px">
+          <span style="color:#00ff41;text-shadow:0 0 4px #00ff41">&gt;</span>
+          <span style="color:#00ff41;margin-left:8px;text-shadow:0 0 4px #00ff41">Docker_</span>
+          <span style="color:#005500;margin-left:10px">// Docker 常用指令</span>
+          <span style="float:right;color:#003300">[+]</span>
+        </div>
+        <div style="padding:4px 8px;margin-bottom:2px;opacity:0.5">
+          <span style="color:#003300"> </span>
+          <span style="color:#005500;margin-left:8px">系統</span>
+          <span style="float:right;color:#003300">[+]</span>
+        </div>
+        <div style="color:#003300;margin-top:10px;font-size:11px;text-shadow:0 0 2px #003300">
+          ARROWS:MOVE | ENTER:SELECT | /:FILTER | Q:QUIT
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · 復古駭客終端</h3>
+      <p>全螢幕綠磷光、glow 文字效果、ASCII 框線、matrix 感。「I'm in」那種氛圍。</p>
+    </div>
+  </div>
+
+</div>

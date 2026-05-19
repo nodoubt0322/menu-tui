@@ -1,0 +1,261 @@
+<style>
+@keyframes glow-purple {
+  0%,100% { box-shadow: 0 0 6px #b44fff, 0 0 18px #b44fff55, inset 0 0 6px #b44fff0a; border-color: #b44fff; }
+  50%      { box-shadow: 0 0 14px #00d4ff, 0 0 32px #00d4ff44, inset 0 0 10px #00d4ff0a; border-color: #00d4ff; }
+}
+@keyframes glow-cyan {
+  0%,100% { box-shadow: 0 0 6px #00d4ff, 0 0 18px #00d4ff55, inset 0 0 6px #00d4ff0a; border-color: #00d4ff88; }
+  50%      { box-shadow: 0 0 14px #b44fff, 0 0 32px #b44fff44, inset 0 0 10px #b44fff0a; border-color: #b44fff88; }
+}
+@keyframes glow-amber {
+  0%,100% { box-shadow: 0 0 6px #ff9500, 0 0 18px #ff950055, inset 0 0 6px #ff95000a; border-color: #ff9500aa; }
+  50%      { box-shadow: 0 0 14px #ffcc00, 0 0 32px #ffcc0044, inset 0 0 10px #ffcc000a; border-color: #ffcc00aa; }
+}
+@keyframes glow-green {
+  0%,100% { box-shadow: 0 0 6px #00ff88, 0 0 18px #00ff8855, inset 0 0 6px #00ff880a; border-color: #00ff88aa; }
+  50%      { box-shadow: 0 0 14px #00ffcc, 0 0 32px #00ffcc44, inset 0 0 10px #00ffcc0a; border-color: #00ffccaa; }
+}
+@keyframes glow-rose {
+  0%,100% { box-shadow: 0 0 6px #ff4488, 0 0 18px #ff448855, inset 0 0 6px #ff44880a; border-color: #ff4488aa; }
+  50%      { box-shadow: 0 0 14px #44eebb, 0 0 32px #44eebb44, inset 0 0 10px #44eebb0a; border-color: #44eebbaa; }
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes textglow-purple {
+  0%,100% { text-shadow: 0 0 4px #b44fff, 0 0 10px #b44fff88; }
+  50%      { text-shadow: 0 0 8px #00d4ff, 0 0 20px #00d4ff88; }
+}
+@keyframes textglow-cyan {
+  0%,100% { text-shadow: 0 0 4px #00d4ff, 0 0 10px #00d4ff88; }
+  50%      { text-shadow: 0 0 8px #b44fff, 0 0 20px #b44fff88; }
+}
+@keyframes textglow-amber {
+  0%,100% { text-shadow: 0 0 4px #ff9500, 0 0 10px #ff950088; }
+  50%      { text-shadow: 0 0 8px #ffcc00, 0 0 20px #ffcc0088; }
+}
+@keyframes textglow-green {
+  0%,100% { text-shadow: 0 0 4px #00ff88, 0 0 10px #00ff8888; }
+  50%      { text-shadow: 0 0 8px #00ffcc, 0 0 20px #00ffcc88; }
+}
+@keyframes textglow-rose {
+  0%,100% { text-shadow: 0 0 4px #ff4488, 0 0 10px #ff448888; }
+  50%      { text-shadow: 0 0 8px #44eebb, 0 0 20px #44eebb88; }
+}
+
+.term {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid;
+}
+.split-body { display: flex; min-height: 90px; }
+.list-panel { flex: 1; padding: 6px 0; }
+.preview-panel { width: 130px; padding: 8px; }
+.item-active { padding: 4px 8px; border-left: 2px solid; }
+.item-normal { padding: 4px 10px; opacity: 0.35; }
+.helpbar { padding: 4px 10px; font-size: 9px; display: flex; gap: 10px; border-top: 1px solid; }
+.crumb { padding: 3px 10px; font-size: 9px; border-bottom: 1px solid; }
+.titlebar { padding: 6px 10px; border-bottom: 1px solid; display: flex; justify-content: space-between; align-items: center; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .cards { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<h2>五種色系 · 全部帶脈動 Glow 邊框</h2>
+<p class="subtitle">選你最喜歡的，可複選</p>
+
+<div class="cards" data-multiselect>
+
+<!-- ① 紫↔青 (原 A 加 glow) -->
+<div class="card" data-choice="purple-cyan" onclick="toggleSelect(this)">
+  <div class="card-image">
+    <div class="term" style="background:#0a0a12;animation:glow-purple 2.5s ease-in-out infinite">
+      <div class="titlebar" style="background:linear-gradient(90deg,#1a003388,#001a3388);border-color:#b44fff22">
+        <span style="color:#b44fff;font-weight:bold;letter-spacing:2px;animation:textglow-purple 2.5s ease-in-out infinite">⬡ MY TOOLBOX</span>
+        <span style="color:#333;font-size:9px">v1.0</span>
+      </div>
+      <div class="crumb" style="background:#0d001a;border-color:#1a0033;color:#b44fff55">
+        <span style="color:#333">root ›</span> <span style="color:#b44fff">Docker</span>
+      </div>
+      <div class="split-body">
+        <div class="list-panel" style="border-right:1px solid #1a0033">
+          <div class="item-active" style="background:linear-gradient(90deg,#1a003399,transparent);border-color:#b44fff">
+            <span style="color:#b44fff">▸</span> <span style="color:#fff;font-weight:bold">列出所有容器</span>
+          </div>
+          <div class="item-normal"><span style="color:#666">  看 container log</span></div>
+          <div class="item-normal"><span style="color:#666">  進入容器 shell</span></div>
+        </div>
+        <div class="preview-panel" style="background:#060610">
+          <div style="color:#333;font-size:9px;letter-spacing:1px;margin-bottom:6px">PREVIEW</div>
+          <div style="background:#0d001a;border:1px solid #b44fff33;border-radius:3px;padding:4px;color:#b44fff88;font-size:9px">docker ps -a</div>
+          <div style="color:#b44fff33;font-size:9px;margin-top:6px">⏎ 直接執行</div>
+        </div>
+      </div>
+      <div class="helpbar" style="border-color:#1a0033">
+        <span><span style="color:#b44fff">↑↓</span><span style="color:#333"> nav</span></span>
+        <span><span style="color:#00d4ff">⏎</span><span style="color:#333"> run</span></span>
+        <span style="color:#333">/ filter</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3>① 紫 ↔ 青</h3>
+    <p>原 A 加 glow 邊框。紫↔青交替脈動，深黑背景。</p>
+  </div>
+</div>
+
+<!-- ② 青↔紫 (原 B 加 glow) -->
+<div class="card" data-choice="cyan-purple" onclick="toggleSelect(this)">
+  <div class="card-image">
+    <div class="term" style="background:#080c14;animation:glow-cyan 2.5s ease-in-out infinite">
+      <div class="titlebar" style="background:linear-gradient(90deg,#00d4ff12,#b44fff12);border-color:#00d4ff22">
+        <span style="color:#00d4ff;font-weight:bold;letter-spacing:2px;animation:textglow-cyan 2.5s ease-in-out infinite">⬡ MY TOOLBOX</span>
+        <span style="color:#333;font-size:9px">v1.0</span>
+      </div>
+      <div class="crumb" style="background:#040810;border-color:#00d4ff11;color:#00d4ff55">
+        <span style="color:#333">root ›</span> <span style="color:#00d4ff">Docker</span>
+      </div>
+      <div class="split-body">
+        <div class="list-panel" style="border-right:1px solid #00d4ff11">
+          <div class="item-active" style="background:linear-gradient(90deg,#00d4ff0f,transparent);border-color:#00d4ff">
+            <span style="color:#00d4ff">▸</span> <span style="color:#e8f4f8;font-weight:bold">列出所有容器</span>
+            <div style="color:#00d4ff44;font-size:9px;margin-left:13px">docker ps -a</div>
+          </div>
+          <div class="item-normal"><span style="color:#556">  看 container log</span></div>
+          <div class="item-normal"><span style="color:#556">  進入容器 shell</span></div>
+        </div>
+        <div class="preview-panel" style="background:#040810">
+          <div style="color:#224;font-size:9px;letter-spacing:1px;margin-bottom:6px">PREVIEW</div>
+          <div style="background:#00d4ff08;border:1px solid #00d4ff22;border-radius:3px;padding:4px;color:#00d4ff77;font-size:9px">docker ps -a</div>
+          <div style="color:#00d4ff33;font-size:9px;margin-top:6px">⏎ 直接執行</div>
+        </div>
+      </div>
+      <div class="helpbar" style="border-color:#00d4ff11">
+        <span><span style="color:#00d4ff">↑↓</span><span style="color:#334"> nav</span></span>
+        <span><span style="color:#b44fff">⏎</span><span style="color:#334"> run</span></span>
+        <span style="color:#334">/ filter</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3>② 青 ↔ 紫</h3>
+    <p>原 B 加 glow 邊框。青↔紫交替脈動，指令 inline 在項目下方。</p>
+  </div>
+</div>
+
+<!-- ③ 琥珀金 -->
+<div class="card" data-choice="amber" onclick="toggleSelect(this)">
+  <div class="card-image">
+    <div class="term" style="background:#0c0900;animation:glow-amber 2.5s ease-in-out infinite">
+      <div class="titlebar" style="background:linear-gradient(90deg,#1a100044,#0c090044);border-color:#ff950022">
+        <span style="color:#ff9500;font-weight:bold;letter-spacing:2px;animation:textglow-amber 2.5s ease-in-out infinite">⬡ MY TOOLBOX</span>
+        <span style="color:#333;font-size:9px">v1.0</span>
+      </div>
+      <div class="crumb" style="background:#080600;border-color:#ff950011;color:#ff950055">
+        <span style="color:#332200">root ›</span> <span style="color:#ff9500">Docker</span>
+      </div>
+      <div class="split-body">
+        <div class="list-panel" style="border-right:1px solid #1a1000">
+          <div class="item-active" style="background:linear-gradient(90deg,#ff95001a,transparent);border-color:#ff9500">
+            <span style="color:#ff9500">▸</span> <span style="color:#ffe8c0;font-weight:bold">列出所有容器</span>
+          </div>
+          <div class="item-normal"><span style="color:#443300">  看 container log</span></div>
+          <div class="item-normal"><span style="color:#443300">  進入容器 shell</span></div>
+        </div>
+        <div class="preview-panel" style="background:#070500">
+          <div style="color:#332200;font-size:9px;letter-spacing:1px;margin-bottom:6px">PREVIEW</div>
+          <div style="background:#ff95000a;border:1px solid #ff950033;border-radius:3px;padding:4px;color:#ff950077;font-size:9px">docker ps -a</div>
+          <div style="color:#ff950033;font-size:9px;margin-top:6px">⏎ 直接執行</div>
+        </div>
+      </div>
+      <div class="helpbar" style="border-color:#1a1000">
+        <span><span style="color:#ff9500">↑↓</span><span style="color:#332200"> nav</span></span>
+        <span><span style="color:#ffcc00">⏎</span><span style="color:#332200"> run</span></span>
+        <span style="color:#332200">/ filter</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3>③ 琥珀金</h3>
+    <p>橘↔黃金交替 glow，深棕黑背景。復古 amber 顯示器感，溫暖強烈。</p>
+  </div>
+</div>
+
+<!-- ④ 電光綠 -->
+<div class="card" data-choice="green" onclick="toggleSelect(this)">
+  <div class="card-image">
+    <div class="term" style="background:#030d08;animation:glow-green 2.5s ease-in-out infinite">
+      <div class="titlebar" style="background:linear-gradient(90deg,#00ff881044,transparent);border-color:#00ff8822">
+        <span style="color:#00ff88;font-weight:bold;letter-spacing:2px;animation:textglow-green 2.5s ease-in-out infinite">⬡ MY TOOLBOX</span>
+        <span style="color:#0a2a18;font-size:9px">v1.0</span>
+      </div>
+      <div class="crumb" style="background:#020a05;border-color:#00ff8811;color:#00ff8855">
+        <span style="color:#0a2a18">root ›</span> <span style="color:#00ff88">Docker</span>
+      </div>
+      <div class="split-body">
+        <div class="list-panel" style="border-right:1px solid #0a2a18">
+          <div class="item-active" style="background:linear-gradient(90deg,#00ff881a,transparent);border-color:#00ff88">
+            <span style="color:#00ff88">▸</span> <span style="color:#ccffe8;font-weight:bold">列出所有容器</span>
+          </div>
+          <div class="item-normal"><span style="color:#0a2a18">  看 container log</span></div>
+          <div class="item-normal"><span style="color:#0a2a18">  進入容器 shell</span></div>
+        </div>
+        <div class="preview-panel" style="background:#020a05">
+          <div style="color:#0a2a18;font-size:9px;letter-spacing:1px;margin-bottom:6px">PREVIEW</div>
+          <div style="background:#00ff880a;border:1px solid #00ff8833;border-radius:3px;padding:4px;color:#00ff8877;font-size:9px">docker ps -a</div>
+          <div style="color:#00ff8833;font-size:9px;margin-top:6px">⏎ 直接執行</div>
+        </div>
+      </div>
+      <div class="helpbar" style="border-color:#0a2a18">
+        <span><span style="color:#00ff88">↑↓</span><span style="color:#0a2a18"> nav</span></span>
+        <span><span style="color:#00ffcc">⏎</span><span style="color:#0a2a18"> run</span></span>
+        <span style="color:#0a2a18">/ filter</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3>④ 電光綠</h3>
+    <p>翠綠↔青綠交替 glow，極深黑綠背景。現代 Matrix 感，不是老式磷光，是電競風。</p>
+  </div>
+</div>
+
+<!-- ⑤ 玫瑰↔薄荷 -->
+<div class="card" data-choice="rose-mint" onclick="toggleSelect(this)">
+  <div class="card-image">
+    <div class="term" style="background:#100810;animation:glow-rose 2.5s ease-in-out infinite">
+      <div class="titlebar" style="background:linear-gradient(90deg,#ff448811,#44eebb11);border-color:#ff448822">
+        <span style="color:#ff4488;font-weight:bold;letter-spacing:2px;animation:textglow-rose 2.5s ease-in-out infinite">⬡ MY TOOLBOX</span>
+        <span style="color:#333;font-size:9px">v1.0</span>
+      </div>
+      <div class="crumb" style="background:#0c060c;border-color:#ff448811;color:#ff448855">
+        <span style="color:#2a1020">root ›</span> <span style="color:#ff4488">Docker</span>
+      </div>
+      <div class="split-body">
+        <div class="list-panel" style="border-right:1px solid #2a1020">
+          <div class="item-active" style="background:linear-gradient(90deg,#ff44881a,transparent);border-color:#ff4488">
+            <span style="color:#ff4488">▸</span> <span style="color:#ffe0ee;font-weight:bold">列出所有容器</span>
+          </div>
+          <div class="item-normal"><span style="color:#2a1020">  看 container log</span></div>
+          <div class="item-normal"><span style="color:#2a1020">  進入容器 shell</span></div>
+        </div>
+        <div class="preview-panel" style="background:#0a050a">
+          <div style="color:#2a1020;font-size:9px;letter-spacing:1px;margin-bottom:6px">PREVIEW</div>
+          <div style="background:#ff44880a;border:1px solid #ff448833;border-radius:3px;padding:4px;color:#ff448877;font-size:9px">docker ps -a</div>
+          <div style="color:#44eebb44;font-size:9px;margin-top:6px">⏎ 直接執行</div>
+        </div>
+      </div>
+      <div class="helpbar" style="border-color:#2a1020">
+        <span><span style="color:#ff4488">↑↓</span><span style="color:#2a1020"> nav</span></span>
+        <span><span style="color:#44eebb">⏎</span><span style="color:#2a1020"> run</span></span>
+        <span style="color:#2a1020">/ filter</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3>⑤ 玫瑰 ↔ 薄荷</h3>
+    <p>粉紅↔薄荷交替 glow，深紫黑背景。獨特、有個性，視覺上很少見的 TUI 配色。</p>
+  </div>
+</div>
+
+</div>
